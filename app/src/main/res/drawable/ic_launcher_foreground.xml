@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- speech bubble -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,18 C34,18 20,31 20,47 C20,63 34,76 54,76 C59,76 64,75 68,73 L84,82 L80,65 C85,60 88,54 88,47 C88,31 74,18 54,18 Z"/>
+    <!-- microphone -->
+    <path android:fillColor="#0288D1"
+        android:pathData="M54,28 a8,8 0 0,1 8,8 v12 a8,8 0 0,1 -16,0 v-12 a8,8 0 0,1 8,-8 z"/>
+    <path android:fillColor="#0288D1"
+        android:pathData="M40,46 a14,14 0 0,0 28,0 h-5 a9,9 0 0,1 -18,0 z"/>
+    <path android:fillColor="#0288D1"
+        android:pathData="M51,58 h6 v8 h-6 z M42,66 h24 v5 h-24 z"/>
+    <!-- budgie cheek dots -->
+    <path android:fillColor="#4FC3F7"
+        android:pathData="M30,34 a4,4 0 1,0 0.1,0 z M78,34 a4,4 0 1,0 0.1,0 z"/>
+</vector>

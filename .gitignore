@@ -1,0 +1,19 @@
+# ビルド生成物
+/build/
+*.apk
+*.apk.idsig
+*.aab
+
+# 署名鍵（絶対に公開しない）
+*.keystore
+*.jks
+key.properties
+
+# ローカルの道具一式（JDK / Android SDK / kotlinc）
+/tools/
+
+# ローカル設定・一時ファイル
+local.properties
+*.log
+.DS_Store
+__pycache__/
