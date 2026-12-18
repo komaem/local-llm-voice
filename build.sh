@@ -1,13 +1,13 @@
 #!/bin/bash
 set -e
 cd "$(dirname "$0")"
-export JAVA_HOME="$PWD/tools/jdk-17.0.21.1+2"
+export JAVA_HOME="${JAVA_HOME:-$PWD/tools/jdk-17.0.21.1+2}"
 export PATH="$JAVA_HOME/bin:$PATH"
-SDK="$PWD/tools/android-sdk"
+SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$PWD/tools/android-sdk}}"
 BT="$SDK/build-tools/34.0.0"
 AJAR="$SDK/platforms/android-34/android.jar"
-KOTLINC="$PWD/tools/kotlinc/bin/kotlinc"
-STDLIB="$PWD/tools/kotlinc/lib/kotlin-stdlib.jar"
+KOTLINC="${KOTLINC:-$PWD/tools/kotlinc/bin/kotlinc}"
+STDLIB="${KOTLIN_STDLIB:-$PWD/tools/kotlinc/lib/kotlin-stdlib.jar}"
 ZXING_JAR="$PWD/libs/zxing-core-3.5.3.jar"
 OUT="$PWD/build"
 rm -rf "$OUT"; mkdir -p "$OUT/classes" "$OUT/dex"
@@ -31,6 +31,11 @@ cp base.apk unsigned.apk
 zip -q -j unsigned.apk dex/classes.dex
 "$BT/zipalign" -f 4 unsigned.apk aligned.apk
 
+if [ -n "$UNSIGNED" ]; then
+  cp aligned.apk "$PWD/../${OUT_APK:-local-llm-voice-unsigned.apk}"
+  ls -lh "$PWD/../${OUT_APK:-local-llm-voice-unsigned.apk}"
+  exit 0
+fi
 if [ -n "$RELEASE_KEYSTORE" ]; then
   # 公開版: 専用鍵で署名する。パスワードは環境変数で渡す
   "$BT/apksigner" sign --ks "$RELEASE_KEYSTORE" \

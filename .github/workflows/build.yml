@@ -1,0 +1,43 @@
+name: Build unsigned APK
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Install Kotlin compiler
+        run: |
+          curl -fsSL -o /tmp/kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v1.9.24/kotlin-compiler-1.9.24.zip
+          unzip -q /tmp/kotlin.zip -d /tmp
+      - name: Build unsigned APK
+        env:
+          KOTLINC: /tmp/kotlinc/bin/kotlinc
+          KOTLIN_STDLIB: /tmp/kotlinc/lib/kotlin-stdlib.jar
+          UNSIGNED: "1"
+          OUT_APK: local-llm-voice-unsigned.apk
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-llm-voice-unsigned
+          path: local-llm-voice-unsigned.apk
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" local-llm-voice-unsigned.apk --clobber || gh release create "$GITHUB_REF_NAME" local-llm-voice-unsigned.apk --title "$GITHUB_REF_NAME" --notes "Unsigned APK. Sign it before installing."
